@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Heading, Text, VStack, List, ListItem, useColorModeValue } from '@chakra-ui/react';
+import { Heading, Text, VStack, List, ListItem } from '@chakra-ui/react';
 import { promises as fs } from 'fs';
 import path from 'path';
 import matter from 'gray-matter';
@@ -54,7 +54,6 @@ export const getStaticProps = async () => {
 
 const Blog = ({ posts }) => {
   const [displayPosts, setDisplayPosts] = useState(posts);
-  const mutedColor = useColorModeValue('brand.muted', 'brand.warmGray');
 
   return (
     <>
@@ -63,9 +62,6 @@ const Blog = ({ posts }) => {
         <Heading size="xl" as="h1" fontWeight="700">
           Blog
         </Heading>
-        <Text fontSize="lg" color={mutedColor} lineHeight="1.8">
-          Recent blog posts. I write about vector control, genomic surveillance and bioinformatics.
-        </Text>
       </VStack>
       <List spacing={1} w="full">
         {displayPosts.map(post => (
