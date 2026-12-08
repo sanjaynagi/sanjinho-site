@@ -28,13 +28,13 @@ const AboutPage = () => {
   const mutedColor = useColorModeValue('brand.muted', 'brand.warmGray');
   return (
     <>
-      <DocumentHead pageTitle="About" postPath="/about" description="About Sanjay Curtis Nagi, a genomic data scientist at the Ellison Institute of Technology." />
+      <DocumentHead pageTitle="About" postPath="/about" description="About Sanjay Curtis Nagi, a senior data scientist at the Ellison Institute of Technology." />
       <VStack spacing={5} alignItems="flex-start" w="full" as="section" pt={28}>
         <Heading size="lg" as="h1" fontWeight="700">
           About Me
         </Heading>
         <Text lineHeight="1.8" color={mutedColor}>
-        Hello! I&apos;m Sanjay Curtis Nagi, a genomic data scientist in the pathogen programme at the <Link href="https://www.eit.org/" color="brand.secondary" _hover={{ color: 'brand.primary' }}>
+        Hello! I&apos;m Sanjay Curtis Nagi, a senior data scientist in the pathogen programme at the <Link href="https://www.eit.org/" color="brand.secondary" _hover={{ color: 'brand.primary' }}>
           Ellison Institute of Technology</Link>, building genomic resources and methods to power the next generation of
         infectious disease diagnostics.
         </Text>

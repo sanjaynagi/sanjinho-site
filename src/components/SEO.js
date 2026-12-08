@@ -5,7 +5,7 @@ const siteURL = 'https://sanjaycnagi.com';
 const author = 'Sanjay Curtis Nagi';
 const shortname = 'sanjaycnagi';
 const defaultDescription =
-  "Sanjay Curtis Nagi, genomic data scientist working on pathogens, evolution and AI-driven data science.";
+  "Sanjay Curtis Nagi, senior data scientist working on pathogens, evolution and AI-driven data science.";
 const socialBanner = '/card.png';
 
 const DocumentHead = ({ pageTitle, postPath, canonicalUrl, description }) => {
