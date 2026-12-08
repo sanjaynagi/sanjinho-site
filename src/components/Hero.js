@@ -31,7 +31,7 @@ const Hero = () => {
             fontWeight="300"
             color="brand.muted"
           >
-            I&apos;m a genomic data scientist at the Ellison Institute of Technology, building genomic resources and
+            I&apos;m a senior data scientist at the Ellison Institute of Technology, building genomic resources and
             methods to power the next generation of infectious disease diagnostics. My work spans fieldwork, the lab
             bench, open-source software, large-scale data analysis and AI, and I&apos;m especially interested in how we
             keep data science rigorous as agentic AI transforms it.
