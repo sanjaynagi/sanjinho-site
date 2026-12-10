@@ -18,7 +18,7 @@ const PDFPage = dynamic(
 );
 
 const PdfViewer = () => {
-  const url = "/SanjayCNagi-CV-2024.pdf";
+  const url = "/SanjayCNagi-CV-2026.pdf";
   const [width, setWidth] = useState(1200);
 
   useEffect(() => {
