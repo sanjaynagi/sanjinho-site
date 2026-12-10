@@ -26,7 +26,7 @@ const CvPage = () => {
           fontWeight="500"
           _hover={{ bg: 'brand.surfaceHover' }}
         >
-          <Link href="/SanjayCNagi-CV-2024.pdf">Download CV</Link>
+          <Link href="/SanjayCNagi-CV-2026.pdf">Download CV</Link>
         </Button>
         <PdfViewer />
       </VStack>
