@@ -8,6 +8,21 @@ tag: python
 canonicalUrl: 'https://sanjaycnagi.com/blog/2026-12-16-introducing-ginkgo/'
 ---
 
+<figure style={{ margin: '0 0 1.5rem 0' }}>
+  <video
+    controls
+    playsInline
+    preload="metadata"
+    poster="https://sanjaynagi.github.io/ginkgo/_static/walkthrough-poster.jpg"
+    style={{ width: '100%', borderRadius: '8px' }}
+  >
+    <source src="https://sanjaynagi.github.io/ginkgo/_static/walkthrough.mp4" type="video/mp4" />
+  </video>
+  <figcaption style={{ textAlign: 'center', marginTop: '0.5rem' }}>
+    <em>A walkthrough of Ginkgo running a bacterial GWAS workflow.</em>
+  </figcaption>
+</figure>
+
 Over the past few years, I’ve often thought about the limitations of the popular workflow managers [Snakemake](https://snakemake.github.io/) and [Nextflow](https://www.nextflow.io/), and wondered whether we could do better. Both tools are clearly good at what they do: since their inception, they’ve become the standard workhorses of genomics, enabling repeatable, reproducible analysis across compute environments. So why bother?
 
 Nextflow has become the de facto standard, particularly in industry, backed by a massive community and [Seqera](https://seqera.io/), the company that maintains it. I work with Nextflow much more now than I did in academia, and whilst that’s helped me understand why it’s popular, it hasn’t changed my objections to it. Exhibit A: Groovy. Bioinformaticians and data scientists shouldn’t have to learn a DSL built on a JVM language they otherwise never use. Exhibit B: channels. Every workflow manager builds a dataflow graph, but Nextflow makes you wire it together by hand with channel operators. That adds boilerplate and makes it harder to onboard new users.
@@ -22,21 +37,6 @@ All of this made me dream of a world where scientific workflows are:
 More recently, as coding agents have become part of how I actually write and run analyses, a third requirement crept in: workflows should be easy for AI agents to build, operate, and even participate in.
 
 And so in this post I’d like to introduce a new scientific workflow engine, [Ginkgo](https://github.com/sanjaynagi/ginkgo). I thought I would need a two-year sabbatical to build it, but then came LLMs...
-
-<figure style={{ margin: '1.5rem 0' }}>
-  <video
-    controls
-    playsInline
-    preload="metadata"
-    poster="https://sanjaynagi.github.io/ginkgo/_static/walkthrough-poster.jpg"
-    style={{ width: '100%', borderRadius: '8px' }}
-  >
-    <source src="https://sanjaynagi.github.io/ginkgo/_static/walkthrough.mp4" type="video/mp4" />
-  </video>
-  <figcaption style={{ textAlign: 'center', marginTop: '0.5rem' }}>
-    <em>A walkthrough of Ginkgo running a bacterial GWAS workflow.</em>
-  </figcaption>
-</figure>
 
 ## Ginkgo in brief
 
