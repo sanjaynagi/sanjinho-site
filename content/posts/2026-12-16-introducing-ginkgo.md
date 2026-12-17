@@ -23,7 +23,7 @@ canonicalUrl: 'https://sanjaycnagi.com/blog/2026-12-16-introducing-ginkgo/'
   </figcaption>
 </figure>
 
-Over the past few years, I’ve often thought about the limitations of the popular workflow managers [Snakemake](https://snakemake.github.io/) and [Nextflow](https://www.nextflow.io/), and wondered whether we could do better. Both tools are clearly good at what they do: since their inception, they’ve become the standard workhorses of genomics, enabling repeatable, reproducible analysis across compute environments. So why bother?
+Over the past several years, I’ve spent a lot of my time building and running bioinformatics pipelines, mostly in [Snakemake](https://snakemake.github.io/) and more recently in [Nextflow](https://www.nextflow.io/). Both tools are clearly good at what they do: since their inception, they’ve become the standard workhorses of genomics, enabling repeatable, reproducible analysis across compute environments. Still, after living in them day to day, I’ve often wondered whether we could do better.
 
 Nextflow has become the de facto standard, particularly in industry, backed by a massive community and [Seqera](https://seqera.io/), the company that maintains it. I work with Nextflow much more now than I did in academia, and whilst that’s helped me understand why it’s popular, it hasn’t changed my objections to it. Exhibit A: Groovy. Bioinformaticians and data scientists shouldn’t have to learn a DSL built on a JVM language they otherwise never use. Exhibit B: channels. Every workflow manager builds a dataflow graph, but Nextflow makes you wire it together by hand with channel operators. That adds boilerplate and makes it harder to onboard new users.
 
