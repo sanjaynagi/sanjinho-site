@@ -36,7 +36,7 @@ All of this made me dream of a world where scientific workflows are:
 
 More recently, as coding agents have become part of how we actually write and run analyses, a third requirement crept in: workflows should be easy for AI agents to build, operate, and even participate in.
 
-And so in this post I’d like to introduce a new scientific workflow engine, [Ginkgo](https://github.com/sanjaynagi/ginkgo). I thought I would need a two-year sabbatical to build it, but then came LLMs...
+And so in this post I’d like to introduce a new scientific workflow engine, [Ginkgo](https://github.com/sanjaynagi/ginkgo). I thought I would need a two-year sabbatical to build it, but then came the era of coding agents in 2026...
 
 ## Ginkgo in brief
 
