@@ -112,7 +112,7 @@ ginkgo query "SELECT name, status, count(*) FROM tasks GROUP BY name, status"
 
 ## What about Prefect, Dagster, or Redun?
 
-Ginkgo isn’t the only Python workflow engine. [Prefect](https://www.prefect.io/) and [Dagster](https://dagster.io/) are excellent, but they’re built for data engineering (scheduled jobs, databases, and dashboards) rather than file-heavy scientific analyses. The closest relative is [Redun](https://github.com/insitro/redun), from insitro, which I only found partway through building Ginkgo. Redun also builds its graph from lazy Python expressions and supports dynamic workflows, and if Ginkgo appeals to you, it’s worth a look too. Where Ginkgo differs is its focus on per-task Pixi and container environments, notebook tasks, and tooling for coding agents.
+Ginkgo isn’t the only Python workflow engine. [Prefect](https://www.prefect.io/) and [Dagster](https://dagster.io/) are excellent, but they’re built for data engineering (scheduled jobs, databases, and dashboards) rather than file-heavy scientific analyses. The closest relative is [Redun](https://github.com/insitro/redun), from insitro, which I only found partway through building Ginkgo. Redun is a really well-engineered piece of software: it builds its graph from lazy Python expressions, supports dynamic workflows and content-based caching, and has been used in production for large-scale computational biology. If the ideas behind Ginkgo appeal to you and you want something mature today, Redun is well worth a serious look. Where Ginkgo differs is its focus on per-task [Pixi](/blog/2026-01-16-use-pixi) and container environments, notebook tasks, and tooling for coding agents.
 
 ## Try it
 
