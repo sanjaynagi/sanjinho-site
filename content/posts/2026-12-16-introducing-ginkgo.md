@@ -36,8 +36,6 @@ And so in this post I’d like to introduce a new scientific workflow engine, [G
   </figcaption>
 </figure>
 
-Ginkgo was largely written with coding agents, which raises an obvious question that I’ll come back to at the end: if agents can write software this quickly, why would anyone need a workflow engine at all?
-
 ## Ginkgo in brief
 
 A Ginkgo workflow is ordinary Python. You decorate functions with `@task()`, and a function decorated with `@flow` wires them together. Calling a task inside a flow doesn’t run it immediately. Instead, it returns a placeholder for the result, which you pass to other tasks as if it were a normal value. Ginkgo builds the graph from those calls, so the dataflow comes from plain function calls, with no channels or operators to learn.
@@ -111,12 +109,6 @@ ginkgo query "SELECT name, status, count(*) FROM tasks GROUP BY name, status"
 ```
 
 **Agents as steps in the DAG.** With the `ginkgo-agent` plugin, you can put a coding agent like Claude Code or Codex directly inside a workflow as a `@task("agent")` step. You give it a prompt file (`brief`), the paths it is allowed to read (`reads`), and an optional JSON Schema (`output_schema`) to validate its output. Each attempt runs in an isolated workspace, concurrency can be capped with a resource budget (`resources={"agents": 1}`), and transcripts and token usage are logged alongside the rest of the run. Because agent tasks go through the same content-addressed cache, an unchanged brief and inputs won’t trigger another model call.
-
-## Why a workflow engine, when agents can write anything?
-
-Back to the question from the start. If a coding agent can write a bespoke pipeline in an afternoon, what is the point of a workflow engine?
-
-The hard parts of a workflow engine aren’t the parts an agent writes quickly. Correct caching, resuming after failures, isolated environments, and a reliable record of what ran are exactly where a one-off script cuts corners, and those bugs tend to stay hidden until someone asks how a figure was made. It’s better to solve them once, in a shared engine, than again in every project.
 
 ## What about Prefect, Dagster, or Redun?
 
