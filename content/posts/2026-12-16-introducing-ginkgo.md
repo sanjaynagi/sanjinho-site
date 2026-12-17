@@ -42,7 +42,7 @@ Ginkgo was largely written with coding agents, which raises an obvious question 
 
 A Ginkgo workflow is ordinary Python. You decorate functions with `@task()`, and a function decorated with `@flow` wires them together. Calling a task inside a flow doesn’t run it immediately. Instead, it returns a placeholder for the result, which you pass to other tasks as if it were a normal value. Ginkgo builds the graph from those calls, so the dataflow comes from plain function calls, with no channels or operators to learn.
 
-Here’s a small population genetics workflow. It filters a VCF with `bcftools`, clusters the samples into genetic populations, computes allele frequencies for each cluster with `scikit-allel`, and renders a summary [marimo](https://marimo.io/) notebook:
+Here’s a small population genetics workflow. It filters a VCF with `bcftools`, runs a windowed H12 selection scan with `scikit-allel` to find candidate sweep regions, runs a haplotype analysis on each peak it discovers, and renders a summary [marimo](https://marimo.io/) notebook:
 
 ```python
 from ginkgo import file, flow, shell, task
@@ -59,48 +59,44 @@ def filter_snps(vcf_path: file, min_maf: float) -> file:
 
 
 @task()
-def find_clusters(vcf_path: file) -> list[str]:
-    ...  # cluster samples; returns however many clusters the data supports
+def find_selection_peaks(vcf_path: file, h12_threshold: float) -> list[str]:
+    ...  # windowed H12 scan with scikit-allel; returns intervals like ["2L:2350000-2450000", ...]
 
 
 @task()
-def allele_frequencies(vcf_path: file, cluster: str) -> file:
-    ...  # read genotypes with scikit-allel, save frequencies to results/
+def analyse_peak(vcf_path: file, region: str) -> file:
+    ...  # extract haplotypes in region, compute LD and diplotype clusters, save results
 
 
 @task()
-def analyse_clusters(vcf_path: file, clusters: list[str]) -> list[file]:
-    return allele_frequencies(vcf_path=vcf_path).map(cluster=clusters)
+def analyse_all_peaks(vcf_path: file, regions: list[str]) -> list[file]:
+    return analyse_peak(vcf_path=vcf_path).map(region=regions)
 
 
 @task("notebook")
-def population_structure(af_files: list[file], clusters: list[str]) -> file:
-    return notebook("notebooks/population_structure.py")
+def selection_report(peak_files: list[file], regions: list[str]) -> file:
+    return notebook("notebooks/selection_report.py")
 
 
 @flow
 def main():
-    filtered = filter_snps(vcf_path="data/chr22.vcf.gz", min_maf=0.05)
-    clusters = find_clusters(vcf_path=filtered)
-    freqs = analyse_clusters(vcf_path=filtered, clusters=clusters)
-    return population_structure(af_files=freqs, clusters=clusters)
+    filtered = filter_snps(vcf_path="data/chr2L.vcf.gz", min_maf=0.05)
+    peaks = find_selection_peaks(vcf_path=filtered, h12_threshold=0.2)
+    peak_results = analyse_all_peaks(vcf_path=filtered, regions=peaks)
+    return selection_report(peak_files=peak_results, regions=peaks)
 ```
 
 You run it with `ginkgo run`. Shell, Python, and notebook tasks mix freely, `.map()` fans a task out across inputs, and independent tasks run in parallel. If you want to check the wiring first, `ginkgo run --dry-run` shows the plan without executing anything.
 
 ## Dynamic workflows
 
-Look closely at `analyse_clusters` in the example above. We don’t know how many clusters `find_clusters` will find until it has actually run. Because a task receives real values when it executes, `analyse_clusters` can inspect the resolved list of clusters and return new `allele_frequencies` tasks. Ginkgo adds those tasks to the running graph, runs them in parallel, and `population_structure` waits for all of them, whether there are zero clusters or a thousand.
+Look closely at `analyse_all_peaks` in the example above. We don’t know how many selection peaks `find_selection_peaks` will find until the scan has actually run. Because a task receives real values when it executes, `analyse_all_peaks` can inspect the resolved list of genomic regions and return one `analyse_peak` task per region. Ginkgo adds those tasks to the running graph, runs them in parallel, and `selection_report` waits for all of them, whether there are zero peaks or fifty.
 
 Doing the same thing in Snakemake requires a `checkpoint`, a directory output, and an input function that queries the checkpoint and globs its directory to work out what to run next. In Ginkgo, it’s just a function returning tasks.
 
 ## Caching
 
 Ginkgo caches every task result. The cache key covers the task’s source code, the local modules it imports, its inputs, and its environment, and files are hashed by their contents rather than their timestamps. Editing a function reruns it and anything downstream whose inputs change, whilst touching a file without modifying it reruns nothing. When something reruns unexpectedly, `ginkgo cache explain` tells you why.
-
-## Environments
-
-Each task can run in its own [Pixi](/blog/2026-01-16-use-pixi) environment or container. `env="genomics_tools"` points at a named Pixi environment, and `env="docker://quay.io/biocontainers/samtools:1.20--h50ea8bc_0"` runs the task in a container. Different steps can use incompatible tools without you maintaining one giant environment.
 
 ## Built for AI agents
 
