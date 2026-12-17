@@ -42,10 +42,11 @@ And so in this post I’d like to introduce a new scientific workflow engine, [G
 
 A Ginkgo workflow is ordinary Python. You decorate functions with `@task()`, and a function decorated with `@flow` wires them together. Calling a task inside a flow doesn’t run it immediately. Instead, it returns a placeholder for the result, which you pass to other tasks as if it were a normal value. Ginkgo builds the graph from those calls, so the dataflow comes from plain function calls, with no channels or operators to learn.
 
-Here’s a small population genetics workflow. It filters a VCF with `bcftools`, runs a windowed H12 selection scan with `scikit-allel` to find candidate sweep regions, runs a haplotype analysis on each peak it discovers, and renders a summary [marimo](https://marimo.io/) notebook:
+Here’s a small population genetics workflow. It streams a VCF from cloud storage, filters it with `bcftools`, runs a windowed H12 selection scan with `scikit-allel` to find candidate sweep regions, runs a haplotype analysis on each peak it discovers, hands the peak summaries to a coding agent to annotate candidate genes, and renders a summary [marimo](https://marimo.io/) notebook:
 
 ```python
-from ginkgo import file, flow, shell, task
+from ginkgo import file, flow, folder, remote_file, shell, task
+from ginkgo_agent import agent
 from ginkgo_notebook import notebook
 
 
@@ -73,20 +74,35 @@ def analyse_all_peaks(vcf_path: file, regions: list[str]) -> list[file]:
     return analyse_peak(vcf_path=vcf_path).map(region=regions)
 
 
+@task("agent", resources={"agents": 1})
+def interpret_peaks(peak_files: list[file], brief: file, schema: file) -> folder:
+    return agent(brief=brief, reads=peak_files, output_schema=schema)
+
+
 @task("notebook")
-def selection_report(peak_files: list[file], regions: list[str]) -> file:
+def selection_report(peak_files: list[file], interpretation: folder, regions: list[str]) -> file:
     return notebook("notebooks/selection_report.py")
 
 
 @flow
 def main():
-    filtered = filter_snps(vcf_path="data/chr2L.vcf.gz", min_maf=0.05)
+    vcf = remote_file("gs://agam-genomics/chr2L.vcf.gz", access="fuse")
+    filtered = filter_snps(vcf_path=vcf, min_maf=0.05)
     peaks = find_selection_peaks(vcf_path=filtered, h12_threshold=0.2)
     peak_results = analyse_all_peaks(vcf_path=filtered, regions=peaks)
-    return selection_report(peak_files=peak_results, regions=peaks)
+    interpretation = interpret_peaks(
+        peak_files=peak_results,
+        brief=file("prompts/interpret_peaks.md"),
+        schema=file("schemas/peak_summary.json"),
+    )
+    return selection_report(
+        peak_files=peak_results,
+        interpretation=interpretation,
+        regions=peaks,
+    )
 ```
 
-You run it with `ginkgo run`. Shell, Python, and notebook tasks mix freely, `.map()` fans a task out across inputs, and independent tasks run in parallel. If you want to check the wiring first, `ginkgo run --dry-run` shows the plan without executing anything.
+You run it with `ginkgo run`. Shell, Python, agent, and notebook tasks mix freely, `remote_file()` streams or stages inputs straight from object storage, `.map()` fans a task out across inputs, and independent tasks run in parallel. If you want to check the wiring first, `ginkgo run --dry-run` shows the plan without executing anything.
 
 ## Dynamic workflows
 
