@@ -34,7 +34,7 @@ All of this made me dream of a world where scientific workflows are:
 - Written in pure, standard Python.
 - Dynamic: a task can spawn zero, one, or 1,000 new tasks, and the DAG grows with it.
 
-More recently, as coding agents have become part of how I actually write and run analyses, a third requirement crept in: workflows should be easy for AI agents to build, operate, and even participate in.
+More recently, as coding agents have become part of how we actually write and run analyses, a third requirement crept in: workflows should be easy for AI agents to build, operate, and even participate in.
 
 And so in this post I’d like to introduce a new scientific workflow engine, [Ginkgo](https://github.com/sanjaynagi/ginkgo). I thought I would need a two-year sabbatical to build it, but then came LLMs...
 
