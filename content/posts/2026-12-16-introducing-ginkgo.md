@@ -112,10 +112,6 @@ ginkgo query "SELECT name, status, count(*) FROM tasks GROUP BY name, status"
 
 **Agents as steps in the DAG.** With the `ginkgo-agent` plugin, you can put a coding agent like Claude Code or Codex directly inside a workflow as a `@task("agent")` step. You give it a prompt file (`brief`), the paths it is allowed to read (`reads`), and an optional JSON Schema (`output_schema`) to validate its output. Each attempt runs in an isolated workspace, concurrency can be capped with a resource budget (`resources={"agents": 1}`), and transcripts and token usage are logged alongside the rest of the run. Because agent tasks go through the same content-addressed cache, an unchanged brief and inputs won’t trigger another model call.
 
-## What about Prefect, Dagster, or Redun?
-
-Ginkgo isn’t the only Python workflow engine. [Prefect](https://www.prefect.io/) and [Dagster](https://dagster.io/) are excellent, but they’re built for data engineering (scheduled jobs, databases, and dashboards) rather than file-heavy scientific analyses. The closest relative is [Redun](https://github.com/insitro/redun), from insitro, which I only found partway through building Ginkgo. Redun is a really well-engineered piece of software: it builds its graph from lazy Python expressions, supports dynamic workflows and content-based caching, and has been used in production for large-scale computational biology. If the ideas behind Ginkgo appeal to you and you want something mature today, Redun is well worth a serious look. Where Ginkgo differs is its focus on per-task [Pixi](/blog/2026-01-16-use-pixi) and container environments, notebook tasks, and tooling for coding agents.
-
 ## Try it
 
 Ginkgo is alpha software. As a workflow engine with a single user so far, it has not been tested extensively. The core (tasks, flows, dynamic expansion, caching, and environments) is what I use day to day, but expect rough edges and breaking changes.
