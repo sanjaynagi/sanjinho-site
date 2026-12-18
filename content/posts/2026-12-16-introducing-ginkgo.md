@@ -138,4 +138,4 @@ You can install it in one line (requires [uv](https://docs.astral.sh/uv/getting-
 curl -LsSf https://raw.githubusercontent.com/sanjaynagi/ginkgo/main/install.sh | sh
 ```
 
-The documentation is at [sanjaynagi.github.io/ginkgo](https://sanjaynagi.github.io/ginkgo/). If you have a workflow that Snakemake or Nextflow makes awkward, especially one whose shape depends on the data, I’d love to hear about it. [Open an issue on GitHub](https://github.com/sanjaynagi/ginkgo/issues) or get in touch.
+The documentation is at [sanjaynagi.github.io/ginkgo](https://sanjaynagi.github.io/ginkgo/). If you have a workflow that Snakemake or Nextflow makes awkward, especially one whose shape depends on the data, perhaps give ginkgo a try. [Open an issue on GitHub](https://github.com/sanjaynagi/ginkgo/issues) or get in touch.
