@@ -86,7 +86,7 @@ def selection_report(peak_files: list[file], interpretation: folder, regions: li
 
 @flow
 def main():
-    vcf = remote_file("gs://agam-genomics/chr2L.vcf.gz", access="fuse")
+    vcf = remote_file("gs://agam-genomics/chr2L.vcf.gz")
     filtered = filter_snps(vcf_path=vcf, min_maf=0.05)
     peaks = find_selection_peaks(vcf_path=filtered, h12_threshold=0.2)
     peak_results = analyse_all_peaks(vcf_path=filtered, regions=peaks)
@@ -138,4 +138,4 @@ You can install it in one line (requires [uv](https://docs.astral.sh/uv/getting-
 curl -LsSf https://raw.githubusercontent.com/sanjaynagi/ginkgo/main/install.sh | sh
 ```
 
-The documentation is at [sanjaynagi.github.io/ginkgo](https://sanjaynagi.github.io/ginkgo/). If you have a workflow that Snakemake or Nextflow makes awkward, especially one whose shape depends on the data, perhaps give ginkgo a try. [Open an issue on GitHub](https://github.com/sanjaynagi/ginkgo/issues) or get in touch.
+The documentation is at [sanjaynagi.github.io/ginkgo](https://sanjaynagi.github.io/ginkgo/). If you have a workflow that Snakemake or Nextflow makes awkward, especially one whose shape depends on the data, perhaps give Ginkgo a try. Add a comment below, [Open an issue on GitHub](https://github.com/sanjaynagi/ginkgo/issues) or get in touch.
