@@ -142,12 +142,11 @@ const CodeHighlight = ({ children: codeString, className }) => {
 
   return (
     <ChakraHighlight
-      code={codeString}
+      code={codeString.replace(/\n$/, '')}
       language={language}
       theme={customTheme}
     >
       {({ className, style, tokens, getLineProps, getTokenProps }) => {
-        tokens.pop();
         return (
           <div data-language={className}>
             <chakra.pre
