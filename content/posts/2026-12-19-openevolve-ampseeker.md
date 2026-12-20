@@ -1,6 +1,6 @@
 ---
 title: Can OpenEvolve speed up my mosquito genomics code?
-shorttitle: Evolving faster mosquito genomics code
+shorttitle: Evolving faster code
 slug: openevolve-ampseeker
 date: 12/19/2026
 thumbnail: /thumbnails/dendro.png
@@ -8,11 +8,9 @@ tag: python
 canonicalUrl: https://sanjaycnagi.com/blog/2026-12-19-openevolve-ampseeker/
 ---
 
-In May 2025, Google DeepMind introduced [AlphaEvolve](https://deepmind.google/blog/alphaevolve-a-gemini-powered-coding-agent-for-designing-advanced-algorithms/), a coding agent that uses Gemini models to evolve algorithms. As a population geneticist, I was particularly interested in what was evolving. In this case, the individuals in the population are computer programs.
+In May 2025, Google DeepMind introduced [AlphaEvolve](https://deepmind.google/blog/alphaevolve-a-gemini-powered-coding-agent-for-designing-advanced-algorithms/), a coding agent that uses LLMs to evolve algorithms. The language models introduce variation by proposing changes to the code. Each new program is then run and scored, and that score influences which programs get picked to produce the next generation. 
 
-The language models introduce variation by proposing changes to the code. Each new program is then run and scored, and that score influences which programs get picked to produce the next generation. The part I found most interesting was the bit you have to write yourself. How do you measure fitness?
-
-[OpenEvolve](https://github.com/algorithmicsuperintelligence/openevolve) is an open-source implementation of the same idea. I wanted to try it on some code I use to analyse mosquito genomes. I thought I had a fairly straightforward definition of fitness. Could I get the same answer, down to the last bit, in less time?
+I recently came across [OpenEvolve](https://github.com/algorithmicsuperintelligence/openevolve), an open-source implementation of the same idea, and have been recently using it on wide-range of tooling, with often some pretty amazing results. Its a really useful tool to have in your arsenal as an engineer, so I thought I would write about applying it to some of my earlier code. 
 
 ## Comparing mosquitoes
 
