@@ -8,9 +8,11 @@ tag: python
 canonicalUrl: https://sanjaycnagi.com/blog/2026-12-19-openevolve-ampseeker/
 ---
 
-How much time would you spend optimising a function that takes 57 milliseconds to run?
+In May 2025, Google DeepMind introduced [AlphaEvolve](https://deepmind.google/blog/alphaevolve-a-gemini-powered-coding-agent-for-designing-advanced-algorithms/), a coding agent that uses Gemini models to evolve algorithms. As a population geneticist, I was particularly interested in what was evolving. In this case, the individuals in the population are computer programs.
 
-Probably very little. I’ve just spent rather longer than that getting a collection of language models to have a go at it. They managed to make the function roughly 98× faster. If I were to open a fresh Jupyter notebook and run it once, I’d actually have to wait longer.
+The language models introduce variation by proposing changes to the code. Each new program is then run and scored, and that score influences which programs get picked to produce the next generation. The part I found most interesting was the bit you have to write yourself. How do you measure fitness?
+
+[OpenEvolve](https://github.com/algorithmicsuperintelligence/openevolve) is an open-source implementation of the same idea. I wanted to try it on some code I use to analyse mosquito genomes. I thought I had a fairly straightforward definition of fitness. Could I get the same answer, down to the last bit, in less time?
 
 ## Comparing mosquitoes
 
@@ -33,7 +35,7 @@ Add up the absolute differences and we get 2. Two AA mosquitoes score 0, whilst 
 
 ## Giving the models a go
 
-[OpenEvolve](https://github.com/algorithmicsuperintelligence/openevolve) lets you give a language model some code and a way of scoring changes to it. It keeps a population of solutions, selects programs to work on and feeds previous attempts and their scores back into subsequent prompts. In this case I could get the computer to decide both whether a solution worked and how good it was.
+I used the existing AmpSeeker function as a reference. If a proposed version changed even one distance, it scored zero. For the versions that passed, the less time they took, the higher they scored.
 
 My first attempt was a little too prescriptive. I gave the models a choice of which loop to parallelise, what order to process the rows in and whether to initialise the output array with zeros. There were only twelve combinations. Luna picked the winner on its first go, and nine more attempts got us nowhere. I could quite easily have tried all twelve myself.
 
@@ -61,7 +63,7 @@ The highest-scoring version came from Sol in round 13. It also compares one mosq
 
 I used the Ag-vampIR target calls with the QC-passed samples, leaving 82 sites after filtering. The population structure notebook normally uses the full amplicon VCF, so this is a smaller panel than I’d ordinarily use for that analysis.
 
-Here are the median times in milliseconds. The second column includes the first, plus the work AmpSeeker does to prepare the inputs for a neighbour-joining tree, including identifying outliers.
+Here are the median times in milliseconds for those 784 mosquitoes and 82 sites, with Numba already warmed up. Each additional site adds work to every pairwise comparison. The whole step includes calculating the distances and identifying outliers before building a neighbour-joining tree.
 
 ```text
                          Distances    Whole step
