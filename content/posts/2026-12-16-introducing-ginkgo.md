@@ -13,7 +13,7 @@ canonicalUrl: 'https://sanjaycnagi.com/blog/2026-12-16-introducing-ginkgo/'
 ![Snakemake CLI output scrolling green before failing in red](/blog/snakemake-fail.gif)
 
   <figcaption>
-    <em>Gemini, create a gif representation of my PhD</em>
+    <em>"Gemini, create a gif representation of my PhD"</em>
   </figcaption>
 </figure>
 
