@@ -134,18 +134,6 @@ ginkgo query "SELECT name, status, count(*) FROM tasks GROUP BY name, status"
 
 **Agents as steps in the DAG.** With the `ginkgo-agent` plugin, you can put a coding agent like Claude Code or Codex directly inside a workflow as a `@task("agent")` step. You give it a prompt file (`brief`), the paths it is allowed to read (`reads`), and an optional JSON Schema (`output_schema`) to validate its output. Each attempt runs in an isolated workspace, concurrency can be capped with a resource budget (`resources={"agents": 1}`), and transcripts and token usage are logged alongside the rest of the run. Because agent tasks go through the same content-addressed cache, an unchanged brief and inputs won’t trigger another model call.
 
-## Try it
-
-Ginkgo is alpha software. As a workflow engine with a single user so far, it has not been tested extensively. The core (tasks, flows, dynamic expansion, caching, and environments) is what I use day to day, but expect rough edges and breaking changes.
-
-You can install it in one line (requires [uv](https://docs.astral.sh/uv/getting-started/installation/)):
-
-```shell
-curl -LsSf https://raw.githubusercontent.com/sanjaynagi/ginkgo/main/install.sh | sh
-```
-
-The documentation is at [sanjaynagi.github.io/ginkgo](https://sanjaynagi.github.io/ginkgo/). If you have a workflow that Snakemake or Nextflow makes awkward, especially one whose shape depends on the data, perhaps give Ginkgo a try, and let me know what you think. Add a comment below, [open an issue on GitHub](https://github.com/sanjaynagi/ginkgo/issues), or get in touch.
-
 <figure className="blog-video-figure">
   <video
     controls
@@ -159,3 +147,15 @@ The documentation is at [sanjaynagi.github.io/ginkgo](https://sanjaynagi.github.
     <em>A walkthrough of Ginkgo running a bacterial GWAS workflow.</em>
   </figcaption>
 </figure>
+
+## Try it
+
+Ginkgo is alpha software. As a workflow engine with a single user so far, it has not been tested extensively. The core (tasks, flows, dynamic expansion, caching, and environments) is what I use day to day, but expect rough edges and breaking changes.
+
+You can install it in one line (requires [uv](https://docs.astral.sh/uv/getting-started/installation/)):
+
+```shell
+curl -LsSf https://raw.githubusercontent.com/sanjaynagi/ginkgo/main/install.sh | sh
+```
+
+The documentation is at [sanjaynagi.github.io/ginkgo](https://sanjaynagi.github.io/ginkgo/). If you have a workflow that Snakemake or Nextflow makes awkward, especially one whose shape depends on the data, perhaps give Ginkgo a try, and let me know what you think. Add a comment below, [open an issue on GitHub](https://github.com/sanjaynagi/ginkgo/issues), or get in touch.
