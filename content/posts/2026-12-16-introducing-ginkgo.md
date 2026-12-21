@@ -48,17 +48,19 @@ And so in this post I’d like to introduce a new scientific workflow engine, [G
 
 A Ginkgo workflow is ordinary Python. You decorate functions with `@task()`, and a function decorated with `@flow` wires them together. Calling a task inside a flow doesn’t run it immediately. Instead, it returns a placeholder for the result, which you pass to other tasks as if it were a normal value. Ginkgo builds the graph from those calls, so the dataflow comes from plain function calls, with no channels or operators to learn.
 
-Here’s a small population genetics workflow. It streams a VCF from cloud storage, filters it with `bcftools`, runs a windowed H12 selection scan with `scikit-allel` to find candidate sweep regions, runs a haplotype analysis on each peak it discovers, hands the peak summaries to a coding agent to annotate candidate genes, and renders a summary [marimo](https://marimo.io/) notebook:
+Here’s a small population genetics workflow. It streams VCFs per chromosome arm from cloud storage, filters them in parallel with `bcftools`, runs a windowed H12 selection scan with `scikit-allel` on each arm to find candidate sweep regions, runs a haplotype analysis on every peak it discovers, hands the peak summaries to a coding agent to annotate candidate genes, and renders a summary [marimo](https://marimo.io/) notebook:
 
 ```python
 from ginkgo import file, flow, folder, remote_file, shell, task
 from ginkgo_agent import agent
 from ginkgo_notebook import notebook
 
+CONTIGS = ["2L", "2R", "3L", "3R"]
+
 
 @task("shell", env="genomics_tools")
-def filter_snps(vcf_path: file, min_maf: float) -> file:
-    output = "results/filtered.vcf.gz"
+def filter_snps(vcf_path: file, contig: str, min_maf: float) -> file:
+    output = f"results/{contig}.filtered.vcf.gz"
     return shell(
         cmd=f"bcftools view -m2 -M2 -v snps -i 'MAF>={min_maf}' {vcf_path} -Oz -o {output}",
         output=output,
@@ -76,8 +78,12 @@ def analyse_peak(vcf_path: file, region: str) -> file:
 
 
 @task()
-def analyse_all_peaks(vcf_path: file, regions: list[str]) -> list[file]:
-    return analyse_peak(vcf_path=vcf_path).map(region=regions)
+def analyse_all_peaks(vcf_files: list[file], regions_per_contig: list[list[str]]) -> list[file]:
+    return [
+        analyse_peak(vcf_path=vcf_path, region=region)
+        for vcf_path, regions in zip(vcf_files, regions_per_contig)
+        for region in regions
+    ]
 
 
 @task("agent", resources={"agents": 1})
@@ -86,16 +92,20 @@ def interpret_peaks(peak_files: list[file], brief: file, schema: file) -> folder
 
 
 @task("notebook")
-def selection_report(peak_files: list[file], interpretation: folder, regions: list[str]) -> file:
+def selection_report(
+    peak_files: list[file],
+    interpretation: folder,
+    regions: list[list[str]],
+) -> file:
     return notebook("notebooks/selection_report.py")
 
 
 @flow
 def main():
-    vcf = remote_file("gs://agam-genomics/chr2L.vcf.gz")
-    filtered = filter_snps(vcf_path=vcf, min_maf=0.05)
-    peaks = find_selection_peaks(vcf_path=filtered, h12_threshold=0.2)
-    peak_results = analyse_all_peaks(vcf_path=filtered, regions=peaks)
+    vcfs = [remote_file(f"gs://agam-genomics/chr{c}.vcf.gz") for c in CONTIGS]
+    filtered = filter_snps(min_maf=0.05).map(vcf_path=vcfs, contig=CONTIGS)
+    peaks = find_selection_peaks(h12_threshold=0.2).map(vcf_path=filtered)
+    peak_results = analyse_all_peaks(vcf_files=filtered, regions_per_contig=peaks)
     interpretation = interpret_peaks(
         peak_files=peak_results,
         brief=file("prompts/interpret_peaks.md"),
@@ -112,7 +122,7 @@ You run it with `ginkgo run`. Shell, Python, agent, and notebook tasks mix freel
 
 ## Dynamic workflows
 
-Look closely at `analyse_all_peaks` in the example above. We don’t know how many selection peaks `find_selection_peaks` will find until the scan has actually run. Because a task receives real values when it executes, `analyse_all_peaks` can inspect the resolved list of genomic regions and return one `analyse_peak` task per region. Ginkgo adds those tasks to the running graph, runs them in parallel, and `selection_report` waits for all of them, whether there are zero peaks or fifty.
+Look closely at `analyse_all_peaks` in the example above. We don’t know how many selection peaks `find_selection_peaks` will find on each chromosome arm until the scans have actually run. Because a task receives real values when it executes, `analyse_all_peaks` can inspect the resolved lists of genomic regions and return one `analyse_peak` task per peak. Ginkgo adds those tasks to the running graph, runs them in parallel, and `selection_report` waits for all of them, whether there are zero peaks or fifty.
 
 Doing the same thing in Snakemake requires a `checkpoint`, a directory output, and an input function that queries the checkpoint and globs its directory to work out what to run next. In Ginkgo, it’s just a function returning tasks.
 
