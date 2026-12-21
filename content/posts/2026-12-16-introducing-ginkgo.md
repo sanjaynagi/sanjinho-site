@@ -8,18 +8,14 @@ tag: python
 canonicalUrl: 'https://sanjaycnagi.com/blog/2026-12-16-introducing-ginkgo/'
 ---
 
-<div className="blog-logo-banner">
-  <div className="theme-light-only">
+<figure className="blog-gif-figure">
 
-![Ginkgo](/blog/ginkgo-logo.png)
+![Snakemake CLI output scrolling green before failing in red](/blog/snakemake-fail.gif)
 
-  </div>
-  <div className="theme-dark-only">
-
-![Ginkgo](/blog/ginkgo-logo-dark.png)
-
-  </div>
-</div>
+  <figcaption>
+    <em>98% done. Waiting at most 5 seconds for missing files… (How many hours of my life?)</em>
+  </figcaption>
+</figure>
 
 Since getting into computational genomics, I’ve spent a lot of my time building and running bioinformatics pipelines, mostly in [Snakemake](https://snakemake.github.io/) and more recently some [Nextflow](https://www.nextflow.io/). Both tools are clearly good at what they do: since their inception, they’ve become the standard workhorses of genomics, enabling repeatable, reproducible analysis across compute environments. Still, after living in them day to day, I began to wonder whether we could do better.
 
@@ -35,19 +31,18 @@ All of this made me dream of a world where scientific workflows are:
 
 And so in this post I’d like to introduce a new scientific workflow engine, [Ginkgo](https://github.com/sanjaynagi/ginkgo). I thought I would need a two-year sabbatical to build it, but then came the era of coding agents in 2026...
 
-<figure className="blog-video-figure">
-  <video
-    controls
-    playsInline
-    preload="metadata"
-    poster="https://sanjaynagi.github.io/ginkgo/_static/walkthrough-poster.jpg"
-  >
-    <source src="https://sanjaynagi.github.io/ginkgo/_static/walkthrough.mp4" type="video/mp4" />
-  </video>
-  <figcaption>
-    <em>A walkthrough of Ginkgo running a bacterial GWAS workflow.</em>
-  </figcaption>
-</figure>
+<div className="blog-logo-banner">
+  <div className="theme-light-only">
+
+![Ginkgo](/blog/ginkgo-logo.png)
+
+  </div>
+  <div className="theme-dark-only">
+
+![Ginkgo](/blog/ginkgo-logo-dark.png)
+
+  </div>
+</div>
 
 ## Ginkgo in brief
 
@@ -150,3 +145,17 @@ curl -LsSf https://raw.githubusercontent.com/sanjaynagi/ginkgo/main/install.sh |
 ```
 
 The documentation is at [sanjaynagi.github.io/ginkgo](https://sanjaynagi.github.io/ginkgo/). If you have a workflow that Snakemake or Nextflow makes awkward, especially one whose shape depends on the data, perhaps give Ginkgo a try, and let me know what you think. Add a comment below, [open an issue on GitHub](https://github.com/sanjaynagi/ginkgo/issues), or get in touch.
+
+<figure className="blog-video-figure">
+  <video
+    controls
+    playsInline
+    preload="metadata"
+    poster="https://sanjaynagi.github.io/ginkgo/_static/walkthrough-poster.jpg"
+  >
+    <source src="https://sanjaynagi.github.io/ginkgo/_static/walkthrough.mp4" type="video/mp4" />
+  </video>
+  <figcaption>
+    <em>A walkthrough of Ginkgo running a bacterial GWAS workflow.</em>
+  </figcaption>
+</figure>
