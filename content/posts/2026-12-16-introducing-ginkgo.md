@@ -13,7 +13,7 @@ canonicalUrl: 'https://sanjaycnagi.com/blog/2026-12-16-introducing-ginkgo/'
 ![Snakemake CLI output scrolling green before failing in red](/blog/snakemake-fail.gif)
 
   <figcaption>
-    <em>98% done. Waiting at most 5 seconds for missing files… (How many hours of my life?)</em>
+    <em>Waiting at most 5 seconds for missing files… AARGHHHHHH</em>
   </figcaption>
 </figure>
 
