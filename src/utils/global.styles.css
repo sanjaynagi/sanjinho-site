@@ -90,7 +90,7 @@
 .blog-logo-banner {
   display: flex;
   justify-content: center;
-  margin: 0 0 1.5rem 0;
+  margin: 1.5rem 0;
 }
 
 .blog-logo-banner .theme-light-only,
@@ -99,8 +99,16 @@
   max-width: 380px;
 }
 
+.blog-gif-figure,
 .blog-video-figure {
   margin: 1.5rem 0;
+}
+
+.blog-gif-figure img {
+  width: 100%;
+  height: auto;
+  border-radius: 8px;
+  display: block;
 }
 
 .blog-video-figure video {
@@ -109,6 +117,7 @@
   display: block;
 }
 
+.blog-gif-figure figcaption,
 .blog-video-figure figcaption {
   text-align: center;
   margin-top: 0.5rem;

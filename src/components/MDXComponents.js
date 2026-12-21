@@ -257,6 +257,7 @@ const Image = props => {
       height={props.height}
       loading="lazy"
       quality={100}
+      unoptimized={typeof props.src === 'string' && props.src.endsWith('.gif')}
     />
   );
 };
