@@ -9,7 +9,7 @@ export const SoftwareList = [
     description: `A scientific workflow orchestrator for data science and bioinformatics, with workflows defined in plain Python`,
     href: 'https://github.com/sanjaynagi/ginkgo',
     logo: '/logos/software/ginkgo.png',
-    ratio: 2.09,
+    ratio: 2.39,
   },
   {
     id: '10',
