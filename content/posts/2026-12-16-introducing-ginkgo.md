@@ -2,7 +2,7 @@
 title: Introducing Ginkgo
 shorttitle: Introducing Ginkgo
 slug: introducing-ginkgo
-date: 12/16/2026
+date: 12/21/2026
 thumbnail: '/thumbnails/ginkgo.png'
 tag: python
 canonicalUrl: 'https://sanjaycnagi.com/blog/2026-12-16-introducing-ginkgo/'
