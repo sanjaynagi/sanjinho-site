@@ -8,20 +8,18 @@ tag: python
 canonicalUrl: 'https://sanjaycnagi.com/blog/2026-12-16-introducing-ginkgo/'
 ---
 
-<figure style={{ margin: '0 0 1.5rem 0' }}>
-  <video
-    controls
-    playsInline
-    preload="metadata"
-    poster="https://sanjaynagi.github.io/ginkgo/_static/walkthrough-poster.jpg"
-    style={{ width: '100%', borderRadius: '8px' }}
-  >
-    <source src="https://sanjaynagi.github.io/ginkgo/_static/walkthrough.mp4" type="video/mp4" />
-  </video>
-  <figcaption style={{ textAlign: 'center', marginTop: '0.5rem' }}>
-    <em>A walkthrough of Ginkgo running a bacterial GWAS workflow.</em>
-  </figcaption>
-</figure>
+<div className="blog-logo-banner">
+  <div className="theme-light-only">
+
+![Ginkgo](/blog/ginkgo-logo.png)
+
+  </div>
+  <div className="theme-dark-only">
+
+![Ginkgo](/blog/ginkgo-logo-dark.png)
+
+  </div>
+</div>
 
 Since getting into computational genomics, I’ve spent a lot of my time building and running bioinformatics pipelines, mostly in [Snakemake](https://snakemake.github.io/) and more recently some [Nextflow](https://www.nextflow.io/). Both tools are clearly good at what they do: since their inception, they’ve become the standard workhorses of genomics, enabling repeatable, reproducible analysis across compute environments. Still, after living in them day to day, I began to wonder whether we could do better.
 
@@ -36,6 +34,20 @@ All of this made me dream of a world where scientific workflows are:
 - Built for agents: more recently, as coding agents have become part of how we actually write and run analyses, a third requirement crept in: workflows should be easy for AI agents to build, operate, and even participate in.
 
 And so in this post I’d like to introduce a new scientific workflow engine, [Ginkgo](https://github.com/sanjaynagi/ginkgo). I thought I would need a two-year sabbatical to build it, but then came the era of coding agents in 2026...
+
+<figure className="blog-video-figure">
+  <video
+    controls
+    playsInline
+    preload="metadata"
+    poster="https://sanjaynagi.github.io/ginkgo/_static/walkthrough-poster.jpg"
+  >
+    <source src="https://sanjaynagi.github.io/ginkgo/_static/walkthrough.mp4" type="video/mp4" />
+  </video>
+  <figcaption>
+    <em>A walkthrough of Ginkgo running a bacterial GWAS workflow.</em>
+  </figcaption>
+</figure>
 
 ## Ginkgo in brief
 

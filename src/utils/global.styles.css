@@ -85,3 +85,52 @@
     --carbon-text-color: hsl(0, 0%, 90%);
   }
 }
+
+/* Light/dark mode image variants controlled by Chakra UI's color mode. */
+.blog-logo-banner {
+  display: flex;
+  justify-content: center;
+  margin: 0 0 1.5rem 0;
+}
+
+.blog-logo-banner .theme-light-only,
+.blog-logo-banner .theme-dark-only {
+  width: 100%;
+  max-width: 380px;
+}
+
+.blog-video-figure {
+  margin: 1.5rem 0;
+}
+
+.blog-video-figure video {
+  width: 100%;
+  border-radius: 8px;
+  display: block;
+}
+
+.blog-video-figure figcaption {
+  text-align: center;
+  margin-top: 0.5rem;
+}
+
+.theme-dark-only {
+  display: none;
+}
+
+.theme-light-only img,
+.theme-dark-only img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+[data-theme='dark'] .theme-light-only,
+.chakra-ui-dark .theme-light-only {
+  display: none;
+}
+
+[data-theme='dark'] .theme-dark-only,
+.chakra-ui-dark .theme-dark-only {
+  display: block;
+}
